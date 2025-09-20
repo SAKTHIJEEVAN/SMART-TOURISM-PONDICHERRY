@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Tourism for Pondicherry</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* SOS Button Styles */
+    button#sos-button {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: none;
+      overflow: hidden;
+      cursor: pointer;
+      padding: 0;
+      background: none;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    button#sos-button img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    button#sos-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Optional glowing animation */
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 10px rgba(255, 0, 0, 0.6);
+      }
+      50% {
+        box-shadow: 0 0 30px rgba(255, 0, 0, 1);
+      }
+      100% {
+        box-shadow: 0 0 10px rgba(255, 0, 0, 0.6);
+      }
+    }
+
+    button#sos-button.glow {
+      animation: pulse 1.5s infinite;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Smart Tourism</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="map.html">Map</a></li>
+          <li class="nav-item"><a class="nav-link" href="weather.html">Weather</a></li>
+          <li class="nav-item"><a class="nav-link" href="translate.html">Translate</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="py-5 bg-light text-center">
+    <div class="container">
+      <h1 class="display-5 fw-bold">Smart Tourism for Pondicherry</h1>
+      <p class="lead">Your one-stop solution for Maps, Weather, and Translation.</p>
+    </div>
+  </header>
+
+  <!-- About Our Project Cards Section with Image Background -->
+<section class="py-5" style="
+  background: url('images2.jpg') center center/cover no-repeat;
+  min-height: 550px;
+  position: relative;">
+  <div style="
+    background: rgba(255,255,255,0.80); 
+    border-radius: 20px;
+    padding: 2rem 1rem;
+    max-width: 1200px; 
+    margin: auto;">
+    <h2 class="mb-5 fw-bold text-center">About Our Project</h2>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">Real-time Interactive Maps</h5>
+            <p class="card-text">Explore major attractions, restaurants, and points of interest with accurate location data and route guidance, making navigation easy whether on foot or by vehicle.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">Live Weather Updates</h5>
+            <p class="card-text">Get up-to-date and localized weather forecasts, helping tourists plan their day effectively and avoid inconveniences.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">Instant Translation Services</h5>
+            <p class="card-text">Break language barriers with our translation tool that instantly converts common phrases and signs, fostering friendly interactions between tourists and locals.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">Emergency Assistance Feature</h5>
+            <p class="card-text">An SOS button integrated into the platform ensures visitors can quickly reach emergency services or support during urgent situations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-5">
+      <div class="col-12">
+        <div class="text-center">
+          <p class="mb-1">The project is developed by a dedicated team of AI/ML enthusiasts from MVIT, who aim to combine innovation with usability for an enriched tourism experience.</p>
+          <p class="mb-0">With this platform, we strive to make Pondicherry a smarter, safer, and more welcoming destination for travelers worldwide.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Fixed SOS Button -->
+  <button id="sos-button" class="glow" onclick="openNewTab()">
+    <img src="sos.gif" alt="SOS Button" />
+  </button>
+
+  <script>
+    function openNewTab() {
+      window.open("sosclick.html", "_self");
+    }
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+<script src="translations.js"></script>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top left, #f7faff 0%, #dfe9f3 100%);
+    color: #333;
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+  }
+  header.transport-header {
+    background: #ffffff;
+    border-radius: 1rem;
+    padding: 1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .card.transport-card {
+    border-radius: 1rem;
+    overflow: hidden;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f4f7 100%);
+    border: 1px solid #cbd5e1;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .card.transport-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  }
+  .card-img-top.transport-img {
+    height: 140px;
+    object-fit: contain;
+    background: #f1f4f7;
+  }
+  .card-body.transport-card-body {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+  }
+  .card-title.transport-card-title {
+    font-weight: 600;
+    color: #222;
+  }
+  .btn-success.transport-btn {
+    border-radius: 50px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.8rem;
+    background-color: #28a745;
+    border: none;
+  }
+  .btn-success.transport-btn:hover {
+    background-color: #218838;
+  }
+  footer.transport-footer {
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    color: #666;
+    text-align: center;
+  }
+</style>
+<main class="container">
+  <section id="transportation-section">
+    <header class="transport-header">
+      <h1 class="h3 m-0">🚖 Pondicherry Transportation</h1>
+      <p class="mb-0 text-muted">Live Booking Options for Vehicles & Tickets</p>
+    </header>
+    <div id="transport-list" class="row g-3 justify-content-center"></div>
+    <footer class="transport-footer">
+      <small>Click "Book Now" to open live online booking of vehicles or tickets.</small>
+    </footer>
+  </section>
+</main>
+<script>
+  const transports = [
+    { type: "Taxi", note: "Local taxis for short & long rides", price: "₹150 – ₹500", image: "https://cdn-icons-png.flaticon.com/512/3202/3202926.png", link: "https://cabbazar.com/pondicherry-rides" },
+    { type: "Auto Rickshaw", note: "Quick and affordable city rides", price: "₹50 – ₹200", image: "https://cdn-icons-png.flaticon.com/512/806/806176.png", link: "https://www.uber.com/in/en/ride/auto/" },
+    { type: "Rapido / Bike Taxi", note: "Single person budget rides", price: "₹30 – ₹100", image: "https://cdn-icons-png.flaticon.com/512/1163/1163624.png", link: "https://rapido.bike/app" },
+    { type: "Cab (Ola/Uber)", note: "Comfortable rides with AC", price: "₹200 – ₹700", image: "https://cdn-icons-png.flaticon.com/512/743/743007.png", link: "https://m.uber.com/looking" },
+    { type: "Bike Rentals", note: "Self-drive scooters & bikes", price: "₹300 – ₹600 per day", image: "https://cdn-icons-png.flaticon.com/512/2972/2972185.png", link: "https://www.rentrip.in/bike-rentals/pondicherry" },
+    { type: "Car Rentals", note: "Self-drive cars for groups", price: "₹1200 – ₹2500 per day", image: "https://cdn-icons-png.flaticon.com/512/743/743131.png", link: "https://www.zoomcar.com/in/pondicherry" },
+    { type: "Bus Service", note: "Budget-friendly local buses", price: "₹20 – ₹80", image: "https://cdn-icons-png.flaticon.com/512/61/61168.png", link: "https://www.redbus.in/city/pondicherry-bus-tickets" }
+  ];
+
+  function renderTransports() {
+    const container = document.getElementById('transport-list');
+    container.innerHTML = '';
+    transports.forEach(t => {
+      const col = document.createElement('div');
+      col.className = 'col-12 col-sm-6 col-md-4 mb-4';
+      col.innerHTML = `
+        <div class="card transport-card h-100">
+          <img src="${t.image}" class="card-img-top transport-img p-3" alt="${t.type}">
+          <div class="card-body transport-card-body d-flex flex-column">
+            <h5 class="card-title transport-card-title">${t.type}</h5>
+            <p class="card-text">${t.note}</p>
+            <p class="fw-bold text-primary">Price: ${t.price}</p>
+            <a href="${t.link}" target="_blank" rel="noopener noreferrer" class="btn btn-success transport-btn mt-auto">Book Now</a>
+          </div>
+        </div>`;
+      container.appendChild(col);
+    });
+  }
+  renderTransports();
+</script>
+<!-- Bootstrap JS if not included -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

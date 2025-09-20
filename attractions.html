@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pondicherry Explorer — Map & Highlights</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top left, #f7faff 0%, #dfe9f3 100%);
+      color: #333;
+      padding-top: 1rem;
+      padding-bottom: 2rem;
+    }
+    header {
+      background: #ffffff;
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .map-heading {
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+      color: #2a4d69;
+    }
+    .map-container {
+      border: 4px solid #2a4d69;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+    .card {
+      border-radius: 1rem;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f4f7 100%);
+      border: 1px solid #cbd5e1;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+    .card-img-top {
+      height: 140px;
+      object-fit: cover;
+    }
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      padding: 1rem;
+    }
+    .card-title {
+      font-weight: 600;
+      color: #222;
+    }
+    .card-text {
+      font-size: 0.85rem;
+      color: #555;
+    }
+    .btn-primary {
+      background-color: #2a4d69;
+      border: none;
+      border-radius: 50px;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.8rem;
+    }
+    .btn-outline-secondary, .btn-success {
+      border-radius: 50px;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.8rem;
+    }
+    .btn-outline-secondary {
+      border-color: #2a4d69;
+      color: #2a4d69;
+    }
+    .btn-success {
+      background-color: #28a745;
+      border: none;
+    }
+    .btn-success:hover {
+      background-color: #218838;
+    }
+    footer {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <header class="container mb-4 text-center">
+    <h1 class="h3 m-0">🌊 Pondicherry Explorer</h1>
+    <p class="mb-0 text-muted">Interactive Map & Curated Highlights</p>
+  </header>
+  <main class="container">
+    <!-- MAP SECTION -->
+    <section id="map-section" class="mb-5">
+      <h2 class="h5 map-heading text-center">Discover Pondicherry</h2>
+      <div class="input-group mb-3 justify-content-center" style="max-width: 500px; margin: 0 auto;">
+        <input type="text" id="mapSearchInput" class="form-control" placeholder="Search locations in Pondicherry">
+        <button class="btn btn-primary" id="mapSearchBtn">Search</button>
+      </div>
+      <div class="map-container ratio ratio-16x9">
+        <iframe
+          id="mapIframe"
+          src="https://www.google.com/maps?q=Pondicherry&output=embed"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+    <!-- ATTRACTIONS LIST -->
+    <section id="attractions-section" class="mb-5">
+      <h3 class="h5 text-center mb-4">🌟 Popular Attractions</h3>
+      <div id="attractions-list" class="row g-3 mt-2 justify-content-center"></div>
+    </section>
+  <script>
+    // Attractions data
+    const attractions = [
+      { name: 'Promenade Beach', note: 'Famous for heritage & beach walk', link: 'https://www.google.com/maps/dir/?api=1&destination=Promenade+Beach%2C+Pondicherry', image: 'promeneadebeach.jpg' },
+      { name: 'Auroville', note: 'Spiritual township and experimental community', link: 'https://www.google.com/maps/dir/?api=1&destination=Auroville%2C+Pondicherry', image: 'auroville.jpg' },
+      { name: 'Paradise Beach', note: 'Sandy shores — reachable by boat', link: 'https://www.google.com/maps/dir/?api=1&destination=Paradise+Beach%2C+Pondicherry', image: 'paradisebeach.jpg' },
+      { name: 'French Colony', note: 'Colorful colonial streets & cafes', link: 'https://www.google.com/maps/dir/?api=1&destination=French+Colony%2C+Pondicherry', image: 'frenchcolony.png' },
+      { name: "Reader's Cafe", note: 'Cozy cafe popular with locals and tourists', link: 'https://www.google.com/maps/dir/?api=1&destination=Reader%27s+Cafe%2C+Pondicherry', image: 'cafe.jpg' },
+      { name: 'Arikamedu', note: 'Famous archaeological site', link: 'https://www.google.com/maps/dir/?api=1&destination=Arikamedu%2C+Pondicherry', image: 'arikamedu.jpg' },
+    ];
+
+    function renderAttractions() {
+      const container = document.getElementById('attractions-list');
+      container.innerHTML = '';
+      attractions.forEach(attraction => {
+        const col = document.createElement('div');
+        col.className = 'col-12 col-sm-6 col-md-4 col-lg-3';
+        col.innerHTML = `
+          <div class="card h-100">
+            <img src="${attraction.image}" class="card-img-top" alt="${attraction.name}" onerror="this.onerror=null;this.src='https://via.placeholder.com/300x140?text=No+Image';">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">${attraction.name}</h5>
+              <p class="card-text">${attraction.note}</p>
+              <div class="mt-auto d-flex flex-wrap gap-2">
+                <a href="${attraction.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Get Directions</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(attraction.name + ', Pondicherry')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-sm">Open Map</a>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(col);
+      });
+    }
+    renderAttractions();
+
+
+    // Map search
+    const searchBtn = document.getElementById('mapSearchBtn');
+    const searchInput = document.getElementById('mapSearchInput');
+    const mapIframe = document.getElementById('mapIframe');
+
+    function updateMap() {
+      const query = searchInput.value.trim();
+      if (query) {
+        const url = `https://www.google.com/maps?q=${encodeURIComponent(query + ' Pondicherry')}&output=embed`;
+        mapIframe.src = url;
+      }
+    }
+
+    searchBtn.addEventListener('click', updateMap);
+    searchInput.addEventListener('keypress', e => {
+      if (e.key === 'Enter') updateMap();
+    });
+  </script>
+</body>
+</html>

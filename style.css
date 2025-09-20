@@ -1,0 +1,77 @@
+/* General Page Styles */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f8f9fa;
+  color: #212529;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+/* Navbar */
+.navbar {
+  padding: 0.75rem 1rem;
+}
+.navbar-brand {
+  color: #0b4da1 !important;
+  font-weight: 700;
+}
+.navbar .nav-link {
+  color: #333 !important;
+  margin-left: 1rem;
+  transition: color 0.3s ease;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: #0b4da1 !important;
+  font-weight: 600;
+}
+
+/* Hero Section (for index.html) */
+header {
+  background: linear-gradient(135deg, #0b4da1, #007bff);
+  color: white;
+  padding: 4rem 1rem;
+}
+header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+header p {
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+}
+
+/* Section Styling */
+section {
+  padding: 3rem 0;
+}
+section h2 {
+  color: #0b4da1;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+section p {
+  font-size: 1rem;
+  color: #555;
+}
+
+/* Footer */
+footer {
+  background-color: #0b4da1;
+  color: white;
+  font-size: 0.95rem;
+}
+footer p {
+  margin: 0;
+}
+
+/* Buttons (optional for Translate page) */
+.btn-custom {
+  background-color: #0b4da1;
+  color: white;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+.btn-custom:hover {
+  background-color: #007bff;
+}
